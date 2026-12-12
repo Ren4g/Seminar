@@ -7,6 +7,7 @@
     "build": "tsc",
     "db:migrate": "node dist/database/migrate.js",
     "db:demo": "node dist/database/seed-demo.js",
+    "db:mock": "tsx src/database/seed-mock.ts",
     "start": "node dist/main.js",
     "start:dev": "tsx watch src/main.ts",
     "typecheck": "tsc --noEmit"
