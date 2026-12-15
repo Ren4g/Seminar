@@ -8,10 +8,10 @@
  *  - Chuyển chế độ xem bản đồ / danh sách: Hàm `handleNavigateHome()`, `handleNavigateMap()`.
  */
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api, API_URL, type ApiLocation, type ApiPoi } from '../../api';
-import { VISITOR_COPY, type VisitorCopy } from '../../constants/visitorCopy';
-import { safeRandomUUID } from '../../utils/session';
+import { getVisitorCopy, type VisitorCopy } from '../../constants/visitorCopy';
+import { getVisitorSessionKey, safeRandomUUID } from '../../utils/session';
 import { useVisitorSession } from '../../hooks/useVisitorSession';
 import { useVisitorData } from '../../hooks/useVisitorData';
 import { VisitorShell } from '../../components/visitor/VisitorShell';
@@ -35,7 +35,7 @@ export function VisitorApp() {
   const [playbackRate, setPlaybackRate] = useState(1);
   const audioRef = useRef<HTMLAudioElement>(null);
 
-  const copy: VisitorCopy = language.toLowerCase() === 'vi' ? VISITOR_COPY.vi : VISITOR_COPY.en;
+  const copy: VisitorCopy = getVisitorCopy(language);
 
   // [TÍNH NĂNG: Khởi tạo phiên truy cập và ghi nhận sự kiện Analytics]
   useVisitorSession(poiId, language, isQrSource);
@@ -89,13 +89,40 @@ export function VisitorApp() {
       audioRef.current.currentTime = Math.max(0, Math.min(audioDuration, audioTime + seconds));
     }
   };
-
   const setRate = () => {
     const next = playbackRate >= 2 ? 0.75 : playbackRate + 0.25;
     setPlaybackRate(next);
     if (audioRef.current) audioRef.current.playbackRate = next;
   };
+  useEffect(() => {
+    if (!audioPlaying || !poiId) return;
 
+    let lastSentAt = Date.now();
+
+    const flushDuration = () => {
+      const elapsed = Date.now() - lastSentAt;
+      if (elapsed < 1000) return;
+
+      lastSentAt = Date.now();
+      void api.recordEvent({
+        eventId: safeRandomUUID(),
+        eventType: 'AUDIO_PLAY_DURATION',
+        poiId,
+        locationId: parentLocation?.id,
+        languageCode: language,
+        durationMs: elapsed,
+        anonymousSessionKey: getVisitorSessionKey(),
+      }).catch(() => undefined);
+    };
+
+    const timer = window.setInterval(flushDuration, 5_000);
+
+    return () => {
+      window.clearInterval(timer);
+      flushDuration();
+    };
+  }, [audioPlaying, poiId, parentLocation?.id, language]);
+  
   const handleSelectLanguage = (langCode: string) => {
     setLanguage(langCode);
     const next = new URL(window.location.href);
