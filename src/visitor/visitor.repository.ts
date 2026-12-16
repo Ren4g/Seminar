@@ -128,7 +128,7 @@ export class VisitorRepository {
     await this.pool.query(`DELETE FROM visitor_presence WHERE last_seen_at < now() - interval '5 minutes'`);
   }
 
-  async analyticsSummary() {
+  async analyticsSummary(days = 30) {
       const result = await this.pool.query(
         `SELECT
            COUNT(*) FILTER (WHERE event_type = 'PAGE_VIEW')::int AS page_views,
@@ -139,9 +139,9 @@ export class VisitorRepository {
            (SELECT COUNT(*)::int FROM visitor_presence
             WHERE last_seen_at >= now() - interval '2 minutes') AS active_visitors
          FROM activity_event
-         WHERE occurred_at >= now() - interval '30 days'`,
+         WHERE occurred_at >= now() - ($1 * intervel '1 day')`, [days]
       );
       const row = result.rows[0];
-      return { pageViews: Number(row.page_views), qrOpens: Number(row.qr_opens), audioStarts: Number(row.audio_starts), listeningMs: Number(row.listening_ms), activePois: Number(row.active_pois), activeVisitors: Number(row.active_visitors), windowDays: 30 };
+      return { pageViews: Number(row.page_views), qrOpens: Number(row.qr_opens), audioStarts: Number(row.audio_starts), listeningMs: Number(row.listening_ms), activePois: Number(row.active_pois), activeVisitors: Number(row.active_visitors), windowDays: days };
   }
 }

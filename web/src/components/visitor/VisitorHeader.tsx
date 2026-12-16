@@ -80,7 +80,8 @@ export function VisitorHeader({
           {poiId && poiLanguages.length > 0
             ? poiLanguages.map((l) => (
                 <option key={l.code} value={l.code} disabled={!l.hasVoice}>
-                  {l.name} {!l.hasVoice ? '(Chưa hỗ trợ voice)' : ''}
+                  {l.name}
+                  {!l.hasVoice ? copy.noVoiceSuffix : ''}
                 </option>
               ))
             : availableLanguages

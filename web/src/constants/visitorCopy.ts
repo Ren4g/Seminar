@@ -45,6 +45,7 @@ const EN_COPY = {
   map: 'Map',
   viewMap: 'View on map',
   viewList: 'Places list',
+  noVoiceSuffix: ' (No audio yet)',
 } as const;
 
 export type VisitorCopy = { readonly [K in keyof typeof EN_COPY]: string };
@@ -84,6 +85,7 @@ export const VISITOR_COPY: Record<string, VisitorCopy> = {
     map: 'Bản đồ',
     viewMap: 'Xem trên bản đồ',
     viewList: 'Danh sách địa điểm',
+    noVoiceSuffix: ' (Chưa hỗ trợ voice)',
   },
   en: EN_COPY,
   ja: {
@@ -120,6 +122,7 @@ export const VISITOR_COPY: Record<string, VisitorCopy> = {
     map: '地図',
     viewMap: '地図で見る',
     viewList: 'スポット一覧',
+    noVoiceSuffix: '（音声未対応）',
   },
   ko: {
     discover: '탐색',
@@ -155,6 +158,7 @@ export const VISITOR_COPY: Record<string, VisitorCopy> = {
     map: '지도',
     viewMap: '지도에서 보기',
     viewList: '장소 목록',
+    noVoiceSuffix: ' (음성 미지원)',
   },
   zh: {
     discover: '探索',
@@ -190,6 +194,7 @@ export const VISITOR_COPY: Record<string, VisitorCopy> = {
     map: '地图',
     viewMap: '在地图上查看',
     viewList: '地点列表',
+    noVoiceSuffix: '（暂无语音）',
   },
   fr: {
     discover: 'Découvrir',
@@ -225,6 +230,7 @@ export const VISITOR_COPY: Record<string, VisitorCopy> = {
     map: 'Carte',
     viewMap: 'Voir sur la carte',
     viewList: 'Liste des lieux',
+    noVoiceSuffix: ' (Audio indisponible)',
   },
   es: {
     discover: 'Descubrir',
@@ -260,6 +266,7 @@ export const VISITOR_COPY: Record<string, VisitorCopy> = {
     map: 'Mapa',
     viewMap: 'Ver en el mapa',
     viewList: 'Lista de lugares',
+    noVoiceSuffix: ' (Sin audio)',
   },
   de: {
     discover: 'Entdecken',
@@ -295,6 +302,7 @@ export const VISITOR_COPY: Record<string, VisitorCopy> = {
     map: 'Karte',
     viewMap: 'Auf der Karte ansehen',
     viewList: 'Ortsliste',
+    noVoiceSuffix: ' (Kein Audio)',
   },
   ru: {
     discover: 'Обзор',
@@ -330,6 +338,7 @@ export const VISITOR_COPY: Record<string, VisitorCopy> = {
     map: 'Карта',
     viewMap: 'На карте',
     viewList: 'Список мест',
+    noVoiceSuffix: ' (Нет аудио)',
   },
   th: {
     discover: 'สำรวจ',
@@ -365,6 +374,7 @@ export const VISITOR_COPY: Record<string, VisitorCopy> = {
     map: 'แผนที่',
     viewMap: 'ดูบนแผนที่',
     viewList: 'รายการสถานที่',
+    noVoiceSuffix: ' (ยังไม่มีเสียง)',
   },
 };
 

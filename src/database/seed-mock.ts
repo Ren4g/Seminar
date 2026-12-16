@@ -59,13 +59,18 @@ async function seedMock(): Promise<void> {
       userIds.set(u.username, Number(res.rows[0].user_id));
     }
 
-    // 3. Languages
+    // 3. Languages (Đầy đủ 10 ngôn ngữ khớp với PRESET_LANGUAGES & VISITOR_COPY)
     const languagesInput = [
       { code: 'en', name: 'English', isActive: true, isFallback: true },
       { code: 'vi', name: 'Tiếng Việt', isActive: true, isFallback: false },
       { code: 'ja', name: '日本語 (Japanese)', isActive: true, isFallback: false },
+      { code: 'ko', name: '한국어 (Korean)', isActive: true, isFallback: false },
+      { code: 'zh', name: '中文 (Chinese)', isActive: true, isFallback: false },
       { code: 'fr', name: 'Français (French)', isActive: true, isFallback: false },
-      { code: 'ko', name: '한국어 (Korean)', isActive: false, isFallback: false },
+      { code: 'es', name: 'Español (Spanish)', isActive: true, isFallback: false },
+      { code: 'de', name: 'Deutsch (German)', isActive: true, isFallback: false },
+      { code: 'ru', name: 'Русский (Russian)', isActive: true, isFallback: false },
+      { code: 'th', name: 'ไทย (Thai)', isActive: true, isFallback: false },
     ];
     for (const l of languagesInput) {
       await client.query(
@@ -85,8 +90,13 @@ async function seedMock(): Promise<void> {
       { code: 'vi', key: 'pNInz6obpgDQGcFmaJgB' },
       { code: 'vi', key: 'ErXwobaYiN019PkySvjV' },
       { code: 'ja', key: 'MF3mGyEYCl7XYWbV9V6O' },
-      { code: 'fr', key: 'AZnzlk1XvdvUeBnXmlld' },
       { code: 'ko', key: 'TxGEqnHWrfWFTfGW9XjX' },
+      { code: 'zh', key: 'ErXwobaYiN019PkySvjV' },
+      { code: 'fr', key: 'AZnzlk1XvdvUeBnXmlld' },
+      { code: 'es', key: 'ErXwobaYiN019PkySvjV' },
+      { code: 'de', key: 'VR6AewLTigWG4xSOukaG' },
+      { code: 'ru', key: 'ErXwobaYiN019PkySvjV' },
+      { code: 'th', key: 'ErXwobaYiN019PkySvjV' },
     ];
     const voiceIdByLang = new Map<string, number>();
     for (const v of voicesInput) {

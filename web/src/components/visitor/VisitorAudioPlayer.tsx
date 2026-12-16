@@ -15,7 +15,7 @@ import type { VisitorCopy } from '../../constants/visitorCopy';
 import { formatTime, languageName } from '../../utils/formatters';
 
 // ==================== CẤU HÌNH TRÌNH PHÁT (CONFIG) ====================
-export const SEEK_SECONDS = 15; // Thầy yêu cầu đổi bước tua 10s hay 30s -> sửa số này
+export const SEEK_SECONDS = 15; 
 const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
 
 type VisitorAudioPlayerProps = {

@@ -32,5 +32,5 @@ export class VisitorController {
   @Get('analytics/summary')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  analyticsSummary() { return this.service.analyticsSummary(); }
+  analyticsSummary(@Query('days') days?: string) { return this.service.analyticsSummary(days); }
 }

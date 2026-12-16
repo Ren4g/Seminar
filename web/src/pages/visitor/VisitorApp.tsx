@@ -39,7 +39,6 @@ export function VisitorApp() {
 
   // [TÍNH NĂNG: Khởi tạo phiên truy cập và ghi nhận sự kiện Analytics]
   useVisitorSession(poiId, language, isQrSource);
-
   // [TÍNH NĂNG: Nạp dữ liệu bài viết, danh mục và lịch sử LocalStorage]
   const {
     content,
@@ -94,6 +93,13 @@ export function VisitorApp() {
     setPlaybackRate(next);
     if (audioRef.current) audioRef.current.playbackRate = next;
   };
+  useEffect(() => {
+    setPlaybackRate(1);
+    if(audioRef.current) {
+      audioRef.current.playbackRate = 1
+    }
+  }, [poiId, language])
+
   useEffect(() => {
     if (!audioPlaying || !poiId) return;
 
@@ -228,7 +234,14 @@ export function VisitorApp() {
             });
           }}
           onPause={() => setAudioPlaying(false)}
-          onEnded={() => setAudioPlaying(false)}
+          onEnded={() => {setAudioPlaying(false)
+            void api.recordEvent({
+              eventId: safeRandomUUID(),
+              eventType: 'AUDIO_END',
+              poiId,
+              languageCode: language,
+            });
+          }}
           onToggleTranscript={() => setTranscriptExpanded((value) => !value)}
           translate={translate}
           translateLocation={translateLocation}

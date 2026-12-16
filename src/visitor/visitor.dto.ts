@@ -10,7 +10,7 @@ export class ActivityEventDto {
   @IsUUID()
   eventId!: string;
 
-  @IsIn(['PAGE_VIEW', 'QR_OPEN', 'AUDIO_START', 'AUDIO_PLAY_DURATION'])
+  @IsIn(['PAGE_VIEW', 'QR_OPEN', 'AUDIO_START','AUDIO_END', 'AUDIO_PLAY_DURATION'])
   eventType!: string;
 
   @IsOptional()

@@ -38,5 +38,8 @@ export class VisitorService {
     await this.repository.recordPresence(dto);
     return { accepted: true };
   }
-  analyticsSummary() { return this.repository.analyticsSummary(); }
+  analyticsSummary(days? :string) {
+    const parsed = days ? Number(days) : 30;
+    const safeDays = Number.isInteger(parsed) && parsed > 0 && parsed <= 365 ? parsed : 30;
+    return this.repository.analyticsSummary(safeDays); }
 }

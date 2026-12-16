@@ -122,5 +122,5 @@ export const api = {
   deletePoi: (token: string, id: number) => request<{ deleted: boolean }>(`/pois/${id}`, { method: 'DELETE' }, token),
   recordEvent: (event: { eventId: string; eventType: string; poiId?: number; languageCode?: string; anonymousSessionKey?: string; locationId?: number, durationMs?:number }) => request<{ accepted: boolean }>('/visitor/events', { method: 'POST', body: JSON.stringify(event) }),
   recordPresence: (presence: { anonymousSessionKey: string }) => request<{ accepted: boolean }>('/visitor/presence', { method: 'POST', body: JSON.stringify(presence) }),
-  analyticsSummary: (token: string) => request<ApiAnalytics>('/visitor/analytics/summary', {}, token),
+  analyticsSummary: (token: string, days?: number) => request<ApiAnalytics>(`/visitor/analytics/summary${days ? `?days =${days}`:''} `, {}, token),
 };
